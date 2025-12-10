@@ -1,20 +1,23 @@
-import { Dog, Cat, Bird, Rabbit } from "lucide-react";
 import { cn } from "@/lib/utils";
+import dogIcon from "@assets/generated_images/cute_pixar-style_dog_icon.png";
+import catIcon from "@assets/generated_images/cute_pixar-style_cat_icon.png";
+import birdIcon from "@assets/generated_images/cute_pixar-style_bird_icon.png";
+import rabbitIcon from "@assets/generated_images/cute_pixar-style_rabbit_icon.png";
 
 export type AnimalType = "dog" | "cat" | "bird" | "rabbit";
 
 interface AnimalOption {
   type: AnimalType;
   name: string;
-  icon: typeof Dog;
+  icon: string;
   color: string;
 }
 
 const animals: AnimalOption[] = [
-  { type: "dog", name: "Dog", icon: Dog, color: "bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400" },
-  { type: "cat", name: "Cat", icon: Cat, color: "bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400" },
-  { type: "bird", name: "Bird", icon: Bird, color: "bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400" },
-  { type: "rabbit", name: "Rabbit", icon: Rabbit, color: "bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400" },
+  { type: "dog", name: "Dog", icon: dogIcon, color: "bg-amber-50 dark:bg-amber-900/20" },
+  { type: "cat", name: "Cat", icon: catIcon, color: "bg-pink-50 dark:bg-pink-900/20" },
+  { type: "bird", name: "Bird", icon: birdIcon, color: "bg-sky-50 dark:bg-sky-900/20" },
+  { type: "rabbit", name: "Rabbit", icon: rabbitIcon, color: "bg-violet-50 dark:bg-violet-900/20" },
 ];
 
 interface AnimalSelectorProps {
@@ -26,7 +29,6 @@ export default function AnimalSelector({ selected, onSelect }: AnimalSelectorPro
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
       {animals.map((animal) => {
-        const Icon = animal.icon;
         const isSelected = selected === animal.type;
         return (
           <button
@@ -41,7 +43,11 @@ export default function AnimalSelector({ selected, onSelect }: AnimalSelectorPro
                 : "hover:scale-102 hover-elevate active-elevate-2"
             )}
           >
-            <Icon className="w-10 h-10" />
+            <img 
+              src={animal.icon} 
+              alt={animal.name} 
+              className="w-16 h-16 object-contain rounded-xl"
+            />
             <span className="font-medium text-sm">{animal.name}</span>
           </button>
         );
